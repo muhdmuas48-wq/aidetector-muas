@@ -11,4 +11,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "aidetector"
-database_id = "GANTI_DENGAN_ID_DARI_WRANGLER_D1_CREATE"
+database_id = "3f8c7857-f01a-4ac9-af9b-7871a2a77405"
