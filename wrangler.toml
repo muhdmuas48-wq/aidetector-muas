@@ -1,0 +1,14 @@
+name = "aidetector-muas"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Fail statik (public/) dihidang terus oleh Cloudflare.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Pangkalan data D1 (SQLite serverless).
+[[d1_databases]]
+binding = "DB"
+database_name = "aidetector"
+database_id = "GANTI_DENGAN_ID_DARI_WRANGLER_D1_CREATE"

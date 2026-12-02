@@ -5,3 +5,6 @@ detector.sqlite-wal
 *.log
 .DS_Store
 .env
+.wrangler/
+.wrangler-tmp/
+.dev.vars

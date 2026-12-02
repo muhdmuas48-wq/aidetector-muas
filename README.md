@@ -157,3 +157,59 @@ Untuk meningkatkan ketepatan:
 Pendekatan hibrid juga boleh digunakan: guna heuristik tempatan sebagai nilai
 asas, kemudian campurkan skor model luaran (contohnya
 `aiScore = 0.5 * heuristik + 0.5 * model`).
+
+---
+
+## 7. Deploy ke Cloudflare (Workers + D1)
+
+Versi Cloudflare menggunakan **Workers** (serverless) dan **D1** (SQLite
+serverless). Fail statik `public/` dihidang terus oleh Cloudflare.
+
+Fail tambahan:
+
+```
+wrangler.toml   # konfigurasi Worker, assets + binding D1
+schema.sql      # skema jadual untuk D1
+src/index.js    # entry point Worker (routing API + assets)
+src/db.js       # lapisan D1 (prepared statement)
+```
+
+### Langkah deploy
+
+```powershell
+# 1. Log masuk Cloudflare
+npx wrangler login
+
+# 2. Cipta pangkalan data D1
+npx wrangler d1 create aidetector
+# salin database_id daripada output
+
+# 3. Tampal database_id ke wrangler.toml (gantikan GANTI_DENGAN_ID...)
+
+# 4. Cipta jadual pada D1 (remote)
+npx wrangler d1 execute aidetector --remote --file=schema.sql
+
+# 5. Deploy
+npx wrangler deploy
+```
+
+Selepas deploy, Cloudflare akan memaparkan URL, contohnya
+`https://aidetector-muas.<subdomain>.workers.dev`.
+
+### Ujian tempatan (emulasi Workers)
+
+```powershell
+npx wrangler dev
+# buka http://localhost:8787
+```
+
+### Kemas kini selepas deploy
+
+```powershell
+git add -A; git commit -m "update"; git push
+npx wrangler deploy
+```
+
+> Nota: `node:sqlite` (versi Express tempatan) tidak tersedia dalam Workers;
+> itulah sebab `src/db.js` menggunakan binding D1. `analyzer.js` dikongsi oleh
+> kedua-dua versi tanpa perubahan.
