@@ -41,6 +41,8 @@ function updateCounters() {
   els.charCount.textContent = text.length;
 }
 
+els.text.addEventListener('input', updateCounters);
+
 /* ---------- Muat naik fail .txt ---------- */
 els.file.addEventListener('change', () => {
   const file = els.file.files && els.file.files[0];
