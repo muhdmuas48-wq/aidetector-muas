@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Text Detector — Laporan Gaya Turnitin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <div>
+        <h1>AI Text Detector</h1>
+        <p class="tagline">Analisis statistik gaya penulisan · Laporan interaktif</p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <strong>Nota:</strong> Skor adalah anggaran statistik sahaja dan bukan bukti mutlak
+      bahawa teks dijana AI.
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ============ BAHAGIAN KIRI: INPUT ============ -->
+    <section class="panel panel-input">
+      <div class="panel-head">
+        <h2>Teks untuk Dianalisis</h2>
+        <span id="fileLabel" class="file-label"></span>
+      </div>
+
+      <textarea id="textInput" placeholder="Tampal atau taip teks di sini..."></textarea>
+
+      <div class="input-toolbar">
+        <label class="btn btn-ghost file-btn">
+          Muat Naik .txt
+          <input type="file" id="fileInput" accept=".txt,text/plain" hidden />
+        </label>
+        <div class="counters">
+          <span><b id="wordCount">0</b> perkataan</span>
+          <span><b id="charCount">0</b> aksara</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="analyzeBtn" class="btn btn-primary">Analisis Teks</button>
+        <button id="clearBtn" class="btn btn-ghost">Kosongkan</button>
+      </div>
+
+      <p id="inputError" class="error-msg" hidden></p>
+    </section>
+
+    <!-- ============ BAHAGIAN KANAN: LAPORAN ============ -->
+    <section class="panel panel-report">
+      <div class="panel-head">
+        <h2>Laporan AI</h2>
+        <span id="reportMeta" class="file-label"></span>
+      </div>
+
+      <!-- Placeholder apabila belum ada laporan -->
+      <div id="reportEmpty" class="empty-state">
+        <div class="empty-icon">📄</div>
+        <p>Berikan teks dan klik <b>Analisis Teks</b> untuk menjana laporan.</p>
+      </div>
+
+      <!-- Kandungan laporan -->
+      <div id="reportBody" class="report-body" hidden>
+        <div class="score-block">
+          <div class="score-ring" id="scoreRing">
+            <span id="scoreValue">0</span><small>%</small>
+          </div>
+          <div class="score-info">
+            <h3 id="verdict">—</h3>
+            <p id="flaggedSummary">—</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid" id="metricsGrid"></div>
+
+        <div class="flagged-head">
+          <h3>Ayat Berpotensi Tinggi Dijana AI</h3>
+          <span id="flaggedCount" class="pill">0</span>
+        </div>
+        <ul id="flaggedList" class="flagged-list"></ul>
+        <p id="flaggedEmpty" class="muted" hidden>Tiada ayat melebihi ambang penandaan.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ SEJARAH ============ -->
+  <section class="panel panel-history">
+    <div class="panel-head">
+      <h2>Sejarah Semakan</h2>
+      <button id="refreshHistory" class="btn btn-ghost btn-sm">Muat Semula</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+    <p id="historyEmpty" class="muted">Belum ada rekod sejarah.</p>
+  </section>
+
+  <footer class="footer">
+    <p>AI Text Detector · Node.js + Express + SQLite · Skor heuristik tempatan (boleh disambungkan ke API AI sebenar).</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

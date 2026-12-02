@@ -1,0 +1,7 @@
+node_modules/
+detector.sqlite
+detector.sqlite-journal
+detector.sqlite-wal
+*.log
+.DS_Store
+.env
